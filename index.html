@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tài liệu hướng dẫn sử dụng hệ thống iCool POS: IPOS và KPOS cho nhân viên mới.">
+  <title>Hướng dẫn sử dụng iCool POS: IPOS & KPOS</title>
+  <style>
+    :root{
+      --ink:#142033; --muted:#66758c; --bg:#f4efe6; --paper:#fffaf2; --white:#fff;
+      --line:#e8dcc9; --line-strong:#d5c3aa; --ipos:#078f79; --ipos-dark:#056452; --ipos-soft:#e3faf4;
+      --kpos:#d43c2f; --kpos-dark:#9f251d; --kpos-soft:#ffe8e4; --central:#254d8f; --central-soft:#e8f0ff;
+      --gold:#b97818; --warn:#fff3d7; --danger:#fff0ed; --ok:#ecfbf5;
+      --shadow:0 22px 70px rgba(59,43,20,.14); --soft-shadow:0 14px 38px rgba(59,43,20,.09);
+      --sidebar:300px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);font-family:"Avenir Next","Segoe UI",Tahoma,sans-serif;line-height:1.62;background:radial-gradient(circle at 6% 2%,rgba(7,143,121,.18),transparent 28rem),radial-gradient(circle at 96% 10%,rgba(212,60,47,.16),transparent 30rem),linear-gradient(135deg,#fff8ea 0%,#f4efe6 46%,#edf5f2 100%)}
+    a{color:inherit}.mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:.94em}.muted{color:var(--muted)}
+    .site-shell{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 18px;background:rgba(255,250,242,.86);border-right:1px solid var(--line);backdrop-filter:blur(16px)}
+    .brand{padding:18px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:0 10px 28px rgba(59,43,20,.07);margin-bottom:14px}.brand .kicker{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.brand h2{font-size:25px;line-height:1.05;margin:8px 0 6px;letter-spacing:-.04em}.brand p{font-size:13px;color:var(--muted);margin:0}
+    .side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px}.side-actions button,.side-actions a{border:1px solid var(--line);background:#fff;border-radius:14px;padding:9px 10px;text-align:center;font-weight:900;font-size:13px;text-decoration:none;cursor:pointer;color:var(--ink)}
+    .toc{display:grid;gap:7px}.toc a{display:block;text-decoration:none;border:1px solid transparent;border-radius:14px;padding:9px 12px;color:#314158;font-size:14px;font-weight:800}.toc a:hover,.toc a:focus{background:#fff;border-color:var(--line);outline:none}.toc .sub{font-weight:700;font-size:13px;color:var(--muted);padding-left:22px}.toc .ipos{color:var(--ipos-dark)}.toc .kpos{color:var(--kpos-dark)}.toc .central{color:var(--central)}
+    .content{min-width:0}.wrap{max-width:1320px;margin:0 auto;padding:28px}.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:9999;background:#fff;padding:12px;border-radius:12px}
+    h1{font-size:clamp(34px,5vw,64px);line-height:1.02;letter-spacing:-.055em;margin:16px 0 14px;max-width:980px}h2{font-size:clamp(26px,3.1vw,40px);line-height:1.12;letter-spacing:-.04em;margin:68px 0 16px;scroll-margin-top:24px}h3{font-size:21px;line-height:1.22;margin:0 0 10px;scroll-margin-top:24px}h4{font-size:17px;margin:18px 0 8px}p{margin:0 0 12px}ul,ol{padding-left:20px;margin:8px 0}li{margin:6px 0}
+    .hero{position:relative;overflow:hidden;border:1px solid rgba(119,93,54,.22);border-radius:34px;padding:40px;background:linear-gradient(135deg,rgba(255,250,242,.98),rgba(255,255,255,.78));box-shadow:var(--shadow)}.hero:before{content:"";position:absolute;right:-130px;top:-140px;width:390px;height:390px;border-radius:50%;background:conic-gradient(from 160deg,var(--ipos),var(--kpos),#f0a52a,var(--central),var(--ipos));opacity:.18;filter:blur(2px)}.hero>*{position:relative}.eyebrow{display:inline-flex;gap:10px;align-items:center;padding:8px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+    .grid{display:grid;gap:18px}.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}.cols5{grid-template-columns:repeat(5,minmax(0,1fr))}.panel{padding:26px;border:1px solid rgba(119,93,54,.22);border-radius:30px;background:rgba(255,255,255,.62);box-shadow:var(--soft-shadow)}.card{background:rgba(255,250,242,.9);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 12px 32px rgba(59,43,20,.07)}.card.ipos{border-color:rgba(7,143,121,.32);background:linear-gradient(180deg,#fff,var(--ipos-soft))}.card.kpos{border-color:rgba(212,60,47,.3);background:linear-gradient(180deg,#fff,var(--kpos-soft))}.card.central{border-color:rgba(37,77,143,.26);background:linear-gradient(180deg,#fff,var(--central-soft))}
+    .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}.tag.ipos{color:var(--ipos-dark);border-color:rgba(7,143,121,.45)}.tag.kpos{color:var(--kpos-dark);border-color:rgba(212,60,47,.45)}.tag.central{color:var(--central);border-color:rgba(37,77,143,.35)}.service-title{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.service-title h2{margin-bottom:8px}.badge-row{display:flex;gap:8px;flex-wrap:wrap}.pill{display:inline-flex;align-items:center;border-radius:999px;background:#fff;border:1px solid var(--line);padding:7px 11px;font-size:13px;font-weight:800;color:var(--muted)}
+    .callout{border-left:5px solid var(--gold);background:var(--warn);border-radius:18px;padding:16px 18px;border-top:1px solid #ecd4a8;border-right:1px solid #ecd4a8;border-bottom:1px solid #ecd4a8;margin:16px 0}.callout.good{border-left-color:var(--ipos);background:var(--ok);border-color:#bdebdc}.callout.warn{border-left-color:var(--kpos);background:var(--danger);border-color:#f2c5be}.callout.info{border-left-color:var(--central);background:var(--central-soft);border-color:#cddaf7}.flow{counter-reset:step;display:grid;gap:12px}.step{counter-increment:step;display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;padding:15px;border-radius:20px;background:#fff;border:1px solid var(--line)}.step:before{content:counter(step);display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--ink);color:#fff;font-weight:900}.step.ipos:before{background:var(--ipos)}.step.kpos:before{background:var(--kpos)}.step.central:before{background:var(--central)}.step b{font-size:15px}.step span{color:var(--muted);font-size:14px}
+    .function{margin-top:20px;border:1px solid var(--line-strong);border-radius:30px;background:rgba(255,255,255,.72);box-shadow:var(--soft-shadow);overflow:hidden}.function-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#fffaf2,#fff)}.function-head p{margin:0}.function-body{padding:20px}.shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 16px 42px rgba(50,39,22,.11)}.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#f2ede5;border-bottom:1px solid var(--line);cursor:zoom-in}.shot.square img{aspect-ratio:1/1}.shot.wide img{aspect-ratio:16/8}.shot.tall img{aspect-ratio:4/3}.shot figcaption{padding:12px 14px;font-size:13px;color:var(--muted)}.shot figcaption b{color:var(--ink)}
+    table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff}th,td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}th{background:#f1e6d4;font-size:13px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}.yes{color:var(--ipos-dark);font-weight:900}.no{color:var(--kpos-dark);font-weight:900}.warn-text{color:var(--kpos-dark);font-weight:800}.mini-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.mini-index a{text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 14px;font-weight:900;box-shadow:0 8px 22px rgba(59,43,20,.05)}.footer{margin:54px 0 18px;color:var(--muted);font-size:13px;text-align:center}.print-note{font-size:12px;color:var(--muted);margin-top:24px}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(11,17,28,.82);z-index:1000;padding:30px}.modal.open{display:flex}.modal-inner{max-width:min(96vw,1500px);max-height:92vh;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.5)}.modal img{display:block;max-width:100%;max-height:82vh;object-fit:contain;background:#111}.modal-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;color:var(--ink);font-weight:800}.modal button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font-weight:900;cursor:pointer}.back-top{position:fixed;right:18px;bottom:18px;z-index:50;border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 14px;font-weight:900;box-shadow:var(--soft-shadow);text-decoration:none;color:var(--ink)}
+    @media(max-width:1180px){.site-shell{display:block}.sidebar{position:relative;height:auto}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.cols2,.cols3,.cols4,.cols5,.mini-index{grid-template-columns:1fr}.wrap{padding:16px}.hero{padding:25px}.function-head{align-items:flex-start;flex-direction:column}}
+    @media(max-width:700px){.toc{grid-template-columns:1fr}.side-actions{grid-template-columns:1fr}.step{grid-template-columns:44px 1fr}.sidebar{padding:14px}.wrap{padding:12px}.hero{border-radius:24px}.function{border-radius:22px}}
+    @media print{body{background:#fff}.site-shell{display:block}.sidebar,.back-top,.modal,.mini-index{display:none!important}.hero,.panel,.card,.shot,.function{box-shadow:none;break-inside:avoid}.wrap{max-width:none;padding:0}.shot img{max-height:380px}.content{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Bỏ qua mục lục</a>
+<div class="site-shell">
+
+  <aside class="sidebar" aria-label="Mục lục tài liệu">
+    <div class="brand">
+      <div class="kicker">iCool POS Guide</div>
+      <h2>Hướng dẫn IPOS / KPOS</h2>
+      <p>Static documentation site, có thể copy riêng ra khỏi project.</p>
+    </div>
+    <div class="side-actions">
+      <button type="button" onclick="window.print()">In / PDF</button>
+      <a href="#top">Lên đầu</a>
+    </div>
+    <nav class="toc">
+      <a href="#map">1. Bản đồ hệ thống</a>
+      <a href="#before-sale">2. Trước khi bán</a>
+      <a class="sub central" href="#print-setup">Cấu hình in</a>
+      <a class="sub central" href="#login-shift">Đăng nhập & ca</a>
+      <a href="#shared">3. Flow dùng chung</a>
+      <a class="sub central" href="#operation-constraints">Note ràng buộc</a>
+      <a class="ipos" href="#ipos">4. IPOS</a>
+      <a class="sub ipos" href="#ipos-order">Order & mua ngoài</a>
+      <a class="sub ipos" href="#ipos-order-control">Chốt/trả món</a>
+      <a class="sub ipos" href="#ipos-extra-discount">Khách hàng/giảm/VAT</a>
+      <a class="sub ipos" href="#ipos-payment">Thanh toán IPOS</a>
+      <a class="kpos" href="#kpos">5. KPOS</a>
+      <a class="sub kpos" href="#kpos-room">Mở phòng</a>
+      <a class="sub kpos" href="#kpos-closing-time">Chốt giờ</a>
+      <a class="sub kpos" href="#kpos-change-merge">Chuyển/ghép phòng</a>
+      <a class="sub kpos" href="#kpos-payment">Thanh toán KPOS</a>
+      <a href="#manage">6. Quản lý/ca</a>
+      <a href="#errors">7. Lỗi thường gặp</a>
+      <a href="#checklist">8. Checklist</a>
+      <a href="#quick-ref">9. Tra nhanh</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <div class="wrap">
+
+  <section class="hero" id="top">
+    <span class="eyebrow">Tài liệu nhập môn vận hành</span>
+    <h1>Hướng dẫn sử dụng hệ thống iCool POS cho người mới</h1>
+    <p class="muted" style="max-width:980px;font-size:18px">Tài liệu này chia rõ <b>hệ thống</b>, <b>chức năng</b> và <b>flow thao tác</b> để nhân viên mới biết dùng IPOS/KPOS đúng quy trình. Nội dung dựa trên kiến trúc service hiện tại và toàn bộ ảnh trong <span class="mono">apps/ipos-service/screens</span>, <span class="mono">apps/kpos-service/screens</span>.</p>
+</section>
+
+  <section id="map">
+    <h2>1. Bản đồ hệ thống: dùng màn hình nào cho việc gì?</h2>
+    <div class="grid cols3">
+      <div class="card ipos"><span class="tag ipos">IPOS</span><h3>F&B / Order món</h3><p>Dùng để mở phòng/bàn F&B, gọi món, combo, mua ngoài, trả món, giảm giá, tích điểm, nhập VAT, thanh toán và quản lý hóa đơn F&B.</p></div>
+      <div class="card kpos"><span class="tag kpos">KPOS</span><h3>Karaoke / Tính giờ phòng</h3><p>Dùng để mở phòng karaoke, theo dõi giờ hát, chốt/hủy chốt giờ, chuyển phòng, ghép phòng, xem bill tiền giờ và thanh toán karaoke.</p></div>
+      <div class="card central"><span class="tag central">Central / Shared</span><h3>Dữ liệu dùng chung</h3><p>Phòng, khu vực, nhân viên, khách hàng, phương thức thanh toán, VAT, phụ phí, lý do giảm/trả món và dữ liệu đồng bộ giữa các service.</p></div>
+    </div>
+    <div class="callout info"><b>Điểm cần nhớ:</b> KPOS quản lý <b>tiền giờ karaoke</b>; IPOS quản lý <b>order món/F&B</b>. Với phòng karaoke có gọi món, hệ thống có bill liên kết giữa KPOS và IPOS, nên sau khi chuyển/ghép phòng hoặc thanh toán cần kiểm tra lại cả bill liên quan.</div>
+    <table style="margin-top:18px"><thead><tr><th>Câu hỏi của nhân viên</th><th>Vào IPOS</th><th>Vào KPOS</th></tr></thead><tbody>
+      <tr><td>Khách gọi món, combo, mua ngoài, trả món?</td><td class="yes">Có</td><td class="no">Không phải trọng tâm</td></tr>
+      <tr><td>Khách hát karaoke, cần chốt giờ/chuyển phòng/ghép phòng?</td><td>Chỉ xem bill liên kết nếu có</td><td class="yes">Có</td></tr>
+      <tr><td>Thu tiền, in lại bill, thanh toán lại, nhập VAT?</td><td class="yes">Có theo hóa đơn IPOS</td><td class="yes">Có theo hóa đơn KPOS</td></tr>
+      <tr><td>Đối soát cuối ca?</td><td class="yes">Báo cáo ca F&B</td><td class="yes">Báo cáo ca Karaoke</td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="before-sale">
+    <h2>2. Trước khi bán: cấu hình máy, đăng nhập và kiểm tra ca</h2>
+    <div class="mini-index"><a href="#print-setup">Cấu hình in</a><a href="#login-shift">Đăng nhập & ca</a><a href="#room-basic">Danh sách phòng</a><a href="#safe-rules">Quy tắc an toàn</a></div>
+
+    <div class="function" id="print-setup">
+      <div class="function-head"><div><span class="tag central">Setup</span><h3>Cấu hình máy chủ in và máy in</h3><p class="muted">Làm khi cài máy mới, đổi server in/máy in hoặc app yêu cầu onboarding.</p></div><span class="pill">IPOS và KPOS đều có 3 bước</span></div>
+      <div class="function-body grid cols2">
+        <div>
+          <h4>Flow thao tác</h4>
+          <div class="flow">
+            <div class="step central"><div><b>Nhập máy chủ in</b><br><span>Nhập đúng địa chỉ server in do quản lý/kỹ thuật cung cấp. Không tự đoán IP.</span></div></div>
+            <div class="step central"><div><b>Thêm máy in</b><br><span>Chọn tên máy in, loại bản in và số bản in. Nếu thiếu trường bắt buộc, nút tiếp tục/lưu có thể bị mờ.</span></div></div>
+            <div class="step central"><div><b>Hoàn tất và kiểm tra</b><br><span>Kiểm tra server, tên máy, loại bill. Nếu in không ra, vào Cài đặt để kiểm tra kết nối/máy in.</span></div></div>
+          </div>
+          <div class="callout warn"><b>Lưu ý riêng KPOS:</b> KPOS tập trung vào bill phòng karaoke, tiền giờ, chốt giờ và báo cáo ca. Order/thêm món/trả món thường xử lý ở IPOS hoặc bill liên kết theo cấu hình hệ thống.</div>
+        </div>
+        <div class="grid cols2">
+<figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_105823.png" alt="IPOS - Nhập máy chủ in"><figcaption><b>IPOS - Nhập máy chủ in</b><br><span>Bước nhập server in thực tế trên màn hình onboarding.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_105851.png" alt="IPOS - Thêm máy in"><figcaption><b>IPOS - Thêm máy in</b><br><span>Chọn loại bill và số bản in phù hợp.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_105909.png" alt="IPOS - Hoàn tất cấu hình"><figcaption><b>IPOS - Hoàn tất cấu hình</b><br><span>Kiểm tra lại trước khi vào hệ thống.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/printer_config_onboarding.png" alt="IPOS - Ảnh onboarding tổng hợp"><figcaption><b>IPOS - Ảnh onboarding tổng hợp</b><br><span>Ảnh minh họa flow cấu hình in.</span></figcaption></figure><figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111525.png" alt="KPOS - Nhập máy chủ"><figcaption><b>KPOS - Nhập máy chủ</b><br><span>Nhập server in cho KPOS.</span></figcaption></figure><figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111547.png" alt="KPOS - Thêm máy in"><figcaption><b>KPOS - Thêm máy in</b><br><span>Chọn nhóm bill cần in.</span></figcaption></figure><figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111557.png" alt="KPOS - Hoàn tất cấu hình"><figcaption><b>KPOS - Hoàn tất cấu hình</b><br><span>Hoàn tất onboarding KPOS.</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="function" id="login-shift">
+      <div class="function-head"><div><span class="tag central">Bắt đầu ca</span><h3>Đăng nhập, kiểm tra ca đang mở</h3><p class="muted">Backend yêu cầu có ca làm việc đang mở trước khi tạo hóa đơn/mở phòng. Nếu chưa mở ca, thao tác mở phòng sẽ lỗi.</p></div><span class="pill">Quan trọng trước khi bán</span></div>
+      <div class="function-body grid cols2">
+        <div class="flow">
+          <div class="step central"><div><b>Nhập mã nhân viên/PIN</b><br><span>Dùng mã POS được cấp. Nếu không vào được, kiểm tra lại mã hoặc liên hệ quản lý.</span></div></div>
+          <div class="step central"><div><b>Kiểm tra ca hiện tại</b><br><span>Vào mục Ca hoặc làm theo màn hình cửa hàng. Nếu chưa có ca mở, cần mở ca trước khi bán.</span></div></div>
+          <div class="step central"><div><b>Kiểm tra đúng chi nhánh/khu/tầng</b><br><span>Đảm bảo đang thao tác đúng hệ thống IPOS/KPOS và đúng khu vực phục vụ.</span></div></div>
+          <div class="step central"><div><b>Cuối ca phải đối soát</b><br><span>Trước khi kết thúc ca, đối chiếu doanh thu, giảm giá, VAT, phụ phí và phương thức thanh toán.</span></div></div>
+        </div>
+        <div class="grid cols2">
+<figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_105922.png" alt="IPOS - Đăng nhập"><figcaption><b>IPOS - Đăng nhập</b><br><span>Nhập mã nhân viên/PIN.</span></figcaption></figure><figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111613.png" alt="KPOS - Đăng nhập"><figcaption><b>KPOS - Đăng nhập</b><br><span>Bàn phím số trên màn hình.</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="function" id="room-basic">
+      <div class="function-head"><div><span class="tag central">Phòng</span><h3>Danh sách phòng và mở phòng</h3><p class="muted">Đây là màn hình chính sau khi đăng nhập. Hầu hết thao tác bắt đầu từ việc chọn đúng phòng.</p></div></div>
+      <div class="function-body grid cols2">
+        <div class="flow">
+          <div class="step central"><div><b>Lọc đúng khu/tầng</b><br><span>Dùng bộ lọc bên phải để tránh mở nhầm phòng.</span></div></div>
+          <div class="step central"><div><b>Chọn phòng Sẵn sàng</b><br><span>Chỉ mở phòng mới khi trạng thái là Sẵn sàng. Phòng Có khách là bill đang hoạt động.</span></div></div>
+          <div class="step central"><div><b>Nhập số khách nam/nữ</b><br><span>Số khách ảnh hưởng báo cáo. Nếu nhập sai, cần cập nhật lại trong tùy chọn phòng/bill.</span></div></div>
+          <div class="step central"><div><b>Xác nhận mở phòng</b><br><span>Sau khi mở, kiểm tra phòng chuyển sang Có khách và bill được tạo.</span></div></div>
+        </div>
+        <div class="grid cols2">
+<figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_105931.png" alt="IPOS - Danh sách phòng"><figcaption><b>IPOS - Danh sách phòng</b><br><span>Phòng trống hiển thị Sẵn sàng, phòng đang dùng hiển thị Có khách.</span></figcaption></figure><figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111622.png" alt="KPOS - Danh sách phòng"><figcaption><b>KPOS - Danh sách phòng</b><br><span>Có tổng phòng, số phòng đang dùng và bộ lọc khu/tầng.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_105952.png" alt="IPOS - Nhập số lượng khách"><figcaption><b>IPOS - Nhập số lượng khách</b><br><span>Nhập khách nam/nữ trước khi mở phòng.</span></figcaption></figure><figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111636.png" alt="KPOS - Nhập số lượng khách"><figcaption><b>KPOS - Nhập số lượng khách</b><br><span>Tổng số khách được tính tự động.</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" id="safe-rules"><b>Quy tắc an toàn:</b> nút bị mờ thường do chưa chọn hóa đơn/phòng hợp lệ, sai trạng thái hoặc tài khoản không đủ quyền. Với thao tác ảnh hưởng tiền, phòng hoặc hóa đơn, nếu chưa chắc thì dừng lại hỏi thu ngân/quản lý.</div>
+  </section>
+
+  <section id="shared">
+    <h2>3. Flow dùng chung: quyền phòng, khách hàng, VAT và bill liên kết</h2>
+    <div class="grid cols2">
+      <div class="card central"><h3>Quyền truy cập phòng/bill</h3><p>Người mở phòng thường là phục vụ chính. Nếu không sửa được bill, có thể bạn chưa có quyền truy cập phòng hoặc bill đã thuộc nhân viên khác. Thu ngân/quản lý có thể truy cập, đổi phục vụ hoặc cưỡng chế quyền khi cần.</p></div>
+      <div class="card central"><h3>Cập nhật số khách/nhân viên phục vụ</h3><p>Nếu khách vào thêm hoặc nhập sai số khách, cập nhật lại trong tùy chọn phòng/bill. Nếu đổi phục vụ, chỉ thao tác khi được phân quyền.</p></div>
+      <div class="card central"><h3>Khách hàng, tích điểm, coupon</h3><p>Nhập số điện thoại để tra thông tin khách, tích điểm và kiểm tra coupon/khuyến mãi có thể áp dụng. Luôn đối chiếu tên/số điện thoại trước khi xác nhận.</p></div>
+      <div class="card central"><h3>VAT</h3><p>Khi khách cần hóa đơn VAT, nhập mã số thuế, tên công ty, địa chỉ, số điện thoại, email/ghi chú nếu có. Kiểm tra kỹ MST trước khi lưu/in.</p></div>
+    </div>
+    <div class="callout info"><b>Bill liên kết KPOS ↔ IPOS:</b> khi mở/chuyển/ghép/cập nhật phòng karaoke, hệ thống có cơ chế đồng bộ bill liên quan sang IPOS. Sau thao tác chuyển/ghép phòng, hãy mở lại bill để kiểm tra phòng, số khách, món/dịch vụ và tổng tiền.</div>
+
+    <div class="function" id="operation-constraints">
+      <div class="function-head"><div><span class="tag central">Note vận hành</span><h3>Ràng buộc quan trọng trong hệ thống</h3><p class="muted">Các ràng buộc này được đối chiếu từ service/controller hiện tại. Khi gặp lỗi, hãy kiểm tra theo nhóm dưới đây trước khi thao tác lại.</p></div><span class="pill">Áp dụng IPOS & KPOS</span></div>
+      <div class="function-body">
+        <div class="grid cols2">
+          <div class="card"><h3>Ca làm việc</h3><ul><li>Muốn mở phòng/tạo hóa đơn phải có <b>ca đang mở</b>.</li><li>Mỗi ngày/cửa hàng không được mở trùng ca theo cấu hình.</li><li>Không kết thúc ca khi vẫn còn hóa đơn chưa thanh toán.</li><li>Ca đã đóng thì không chỉnh lại như ca đang bán.</li></ul></div>
+          <div class="card"><h3>Trạng thái phòng/hóa đơn</h3><ul><li>Chỉ mở phòng mới khi phòng <b>Sẵn sàng</b>.</li><li>Hóa đơn đã thanh toán thì không chuyển phòng, ghép phòng, chỉnh sửa, gọi món, chốt/bỏ chốt order hoặc tính tiền lại như bill đang mở.</li><li>Muốn in thông tin hóa đơn chính thức phải chọn đúng hóa đơn đã thanh toán.</li></ul></div>
+          <div class="card"><h3>Quyền truy cập bill</h3><ul><li>Nhiều thao tác yêu cầu bạn đang <b>truy cập hóa đơn</b>.</li><li>Nếu có nhân viên khác đang truy cập, hệ thống có thể chặn thao tác.</li><li>Gộp phòng, chốt/bỏ chốt order, chỉnh sửa hóa đơn cần đúng quyền phục vụ/thu ngân/quản lý.</li></ul></div>
+          <div class="card"><h3>Order và mua ngoài IPOS</h3><ul><li>Không gọi món/mua ngoài nếu hóa đơn đã thanh toán.</li><li>Nếu hóa đơn đã chốt/khóa order thì không gọi thêm món theo flow thường.</li><li>Mua ngoài là một dạng phát sinh trong order: phải nhập đúng tên, số lượng, đơn giá trước khi gửi.</li><li>Trả món phải có số lượng và lý do rõ ràng.</li></ul></div>
+          <div class="card"><h3>Chuyển/ghép phòng</h3><ul><li>Không chuyển/ghép bill đã thanh toán.</li><li>Không ghép phòng với chính nó.</li><li>Phòng đích chuyển phòng phải đang sẵn sàng; phòng ghép phải có bill đang mở.</li><li>Nếu phòng/bill đang có nhân viên truy cập, cần xử lý quyền trước.</li><li>KPOS chuyển/ghép có đồng bộ bill liên kết IPOS, nên phải kiểm tra lại cả hai bên sau thao tác.</li></ul></div>
+          <div class="card"><h3>Thanh toán và thanh toán lại</h3><ul><li>IPOS yêu cầu <b>chốt order trước khi thanh toán</b>.</li><li>Phải chọn phương thức thanh toán hợp lệ và kiểm tra số tiền còn lại.</li><li>Hóa đơn chưa thanh toán thì không dùng chức năng thanh toán lại.</li><li>Hóa đơn đã thanh toán thì không thanh toán lại theo flow thanh toán thường.</li><li>Với bill karaoke liên kết, cần thanh toán/kiểm tra tiền giờ trước khi xử lý tiền hàng theo thông báo hệ thống.</li></ul></div>
+          <div class="card"><h3>Khuyến mãi, coupon, tích điểm</h3><ul><li>Không áp dụng trùng cùng mã khuyến mãi/coupon.</li><li>Mã có thể bị chặn nếu đã sử dụng, hết hạn, chưa tới thời gian dùng, không đúng chi nhánh/ngày/khung giờ hoặc không đủ điều kiện số lượng/tổng tiền.</li><li>Nếu điều kiện chương trình thay đổi, cần tính lại bill trước khi thu tiền.</li></ul></div>
+          <div class="card"><h3>VAT</h3><ul><li>Chỉ cập nhật VAT cho hóa đơn đã thanh toán và hóa đơn có bật VAT theo flow phù hợp.</li><li>Nếu hóa đơn có VAT, khi in cần chọn đúng kiểu in có VAT.</li><li>Kiểm tra MST, tên công ty, địa chỉ, số điện thoại/email trước khi lưu.</li></ul></div>
+          <div class="card"><h3>KPOS chốt giờ</h3><ul><li>Thời gian kết thúc/chốt giờ phải hợp lệ.</li><li>Nếu nguồn/đích trong thao tác ghép phòng có thời gian kết thúc không hợp lệ, cần kiểm tra lại giờ chốt trước khi tiếp tục.</li><li>Hủy chốt giờ chỉ làm khi khách tiếp tục sử dụng hoặc quản lý xác nhận.</li></ul></div>
+          <div class="card"><h3>Khi gặp lỗi đồng bộ/liên kết</h3><ul><li>Không bấm lại liên tục khi thao tác đang xử lý hoặc vừa báo lỗi.</li><li>Kiểm tra lại trạng thái phòng/hóa đơn ở cả IPOS và KPOS.</li><li>Nếu thông tin hóa đơn liên kết không khớp, báo quản lý/kỹ thuật thay vì tự tạo bill mới.</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ipos">
+    <div class="service-title"><h2>4. IPOS theo chức năng: F&B, order món và thanh toán</h2><div class="badge-row"><span class="tag ipos">IPOS</span><span class="pill">Màu xanh</span><span class="pill">Order món</span><span class="pill">F&B</span></div></div>
+    <div class="callout good"><b>Dùng IPOS khi:</b> khách gọi món/đồ uống/combo, cần trả món, mua ngoài, giảm giá, tích điểm, nhập VAT hoặc thanh toán hóa đơn F&B.</div>
+
+    <div class="function" id="ipos-order">
+      <div class="function-head"><div><span class="tag ipos">Chức năng 1</span><h3>Gọi món, mua ngoài, chọn danh mục và combo</h3><p class="muted">Mục tiêu: đưa đúng món/phát sinh mua ngoài vào giỏ order trước khi gửi cho bếp/bar hoặc ghi nhận vào bill.</p></div></div>
+      <div class="function-body grid cols2">
+        <div class="flow">
+          <div class="step ipos"><div><b>Chọn đúng phòng Có khách</b><br><span>Vào phòng cần thao tác, kiểm tra mã order/phòng/số khách.</span></div></div>
+          <div class="step ipos"><div><b>Vào Thực đơn</b><br><span>Tìm món theo tên hoặc bấm Danh mục để lọc nhanh.</span></div></div>
+          <div class="step ipos"><div><b>Thêm món/combo vào giỏ</b><br><span>Kiểm tra số lượng, đơn giá, thành tiền ở giỏ bên phải.</span></div></div>
+          <div class="step ipos"><div><b>Mua ngoài nếu có phát sinh</b><br><span>Dùng cho hàng hóa/dịch vụ không có trong danh mục. Nhập tên, số lượng, đơn giá và kiểm tra như một order trước khi gửi.</span></div></div>
+          <div class="step ipos"><div><b>Gửi order</b><br><span>Chỉ gửi khi danh sách món/mua ngoài đã đúng. Sau khi gửi có thể phát sinh phiếu in bếp/bar hoặc ghi nhận vào bill.</span></div></div>
+        </div>
+        <div class="grid cols2">
+<figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110003.png" alt="IPOS - Thực đơn và giỏ order"><figcaption><b>IPOS - Thực đơn và giỏ order</b><br><span>Giỏ bên phải là danh sách chuẩn bị gửi order.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110021.png" alt="IPOS - Chọn danh mục món"><figcaption><b>IPOS - Chọn danh mục món</b><br><span>Dùng khi danh sách món quá dài.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110027.png" alt="IPOS - Danh sách combo"><figcaption><b>IPOS - Danh sách combo</b><br><span>Chọn combo nếu khách gọi theo gói.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110034.png" alt="IPOS - Chi tiết combo"><figcaption><b>IPOS - Chi tiết combo</b><br><span>Chọn món thành phần trong combo rồi gửi order.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_111019.png" alt="IPOS - Mua ngoài"><figcaption><b>IPOS - Mua ngoài</b><br><span>Nhập hàng hóa mua ngoài, số lượng, đơn giá và gửi order.</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="function" id="ipos-order-control">
+      <div class="function-head"><div><span class="tag ipos">Chức năng 2</span><h3>Kiểm tra order, chốt/khóa order và trả món</h3><p class="muted">Mục tiêu: kiểm soát món đã gửi, xử lý trả món đúng số lượng và đúng lý do.</p></div></div>
+      <div class="function-body grid cols2">
+        <div class="grid cols2">
+<figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110010.png" alt="IPOS - Màn hình Orders"><figcaption><b>IPOS - Màn hình Orders</b><br><span>Xem các lần order, thao tác trả món/chốt món.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110137.png" alt="IPOS - Danh sách trả món"><figcaption><b>IPOS - Danh sách trả món</b><br><span>Kiểm tra số lượng từng món trước khi xác nhận.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110147.png" alt="IPOS - Chọn lý do trả hàng"><figcaption><b>IPOS - Chọn lý do trả hàng</b><br><span>Không xác nhận nếu chưa chắc lý do.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110156.png" alt="IPOS - Món đã trả"><figcaption><b>IPOS - Món đã trả</b><br><span>Món sau khi trả có trạng thái Đã trả hàng.</span></figcaption></figure>
+        </div>
+        <div>
+          <div class="flow">
+            <div class="step ipos"><div><b>Vào Orders</b><br><span>Kiểm tra món đã gửi theo từng thời điểm.</span></div></div>
+            <div class="step ipos"><div><b>Chốt/khóa order khi cần</b><br><span>Chỉ bấm khi món đã đúng. Sau khi chốt/khóa, chỉnh sửa cần theo quyền/quy trình.</span></div></div>
+            <div class="step ipos"><div><b>Trả món</b><br><span>Chọn món, nhập số lượng trả, kiểm tra lại danh sách trả.</span></div></div>
+            <div class="step ipos"><div><b>Chọn lý do trả</b><br><span>Lý do trả ảnh hưởng báo cáo và đối soát cuối ca.</span></div></div>
+          </div>
+          <div class="callout warn"><b>Cảnh báo:</b> không dùng trả món để sửa sai tùy tiện. Nếu bill ảnh hưởng tiền, phải xác nhận với thu ngân/quản lý.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="function" id="ipos-extra-discount">
+      <div class="function-head"><div><span class="tag ipos">Chức năng 3</span><h3>Khách hàng, coupon/khuyến mãi, giảm giá, phụ phí và VAT</h3><p class="muted">Mục tiêu: điều chỉnh tiền có căn cứ trước khi thanh toán, không trộn với thao tác order/mua ngoài.</p></div></div>
+      <div class="function-body grid cols2">
+        <div class="flow">
+          <div class="step ipos"><div><b>Thông tin khách/tích điểm</b><br><span>Nhập số điện thoại để tra khách, coupon và tích điểm nếu khách yêu cầu.</span></div></div>
+          <div class="step ipos"><div><b>Giảm giá/khuyến mãi</b><br><span>Phân biệt giảm thủ công theo lý do, khuyến mãi/coupon theo mã, giảm món/danh mục/tổng bill.</span></div></div>
+          <div class="step ipos"><div><b>Phụ phí</b><br><span>Chỉ thêm phụ phí khi đúng quy định và có lý do rõ ràng.</span></div></div>
+          <div class="step ipos"><div><b>VAT</b><br><span>Nếu khách cần VAT, nhập đúng MST/thông tin công ty và kiểm tra lại tổng tiền sau khi bật VAT.</span></div></div>
+        </div>
+        <div class="grid cols2">
+<figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110239.png" alt="IPOS - Tích điểm/thông tin khách"><figcaption><b>IPOS - Tích điểm/thông tin khách</b><br><span>Thông tin khách hiển thị sau khi nhập số điện thoại hợp lệ.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110221.png" alt="IPOS - Giảm giá tổng hóa đơn"><figcaption><b>IPOS - Giảm giá tổng hóa đơn</b><br><span>Chọn lý do và loại giảm: phần trăm hoặc số tiền.</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="function" id="ipos-payment">
+      <div class="function-head"><div><span class="tag ipos">Chức năng 4</span><h3>Thanh toán IPOS</h3><p class="muted">Mục tiêu: thu đúng hóa đơn, đúng phương thức, không bấm lặp khi hệ thống đang xử lý.</p></div></div>
+      <div class="function-body grid cols2">
+        <div class="grid cols2">
+<figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110206.png" alt="IPOS - Màn hình thanh toán"><figcaption><b>IPOS - Màn hình thanh toán</b><br><span>Bill gồm thông tin phòng, tích điểm, dòng món và tổng tiền.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110337.png" alt="IPOS - Kiểm tra tổng tiền"><figcaption><b>IPOS - Kiểm tra tổng tiền</b><br><span>Đối chiếu phụ phí/giảm giá/phương thức trước khi xác nhận.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110346.png" alt="IPOS - Đang thanh toán"><figcaption><b>IPOS - Đang thanh toán</b><br><span>Không tắt app hoặc bấm lại nhiều lần khi hệ thống đang xử lý.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110522.png" alt="IPOS - Cài đặt"><figcaption><b>IPOS - Cài đặt</b><br><span>Kiểm tra kết nối, máy in, phiên bản ứng dụng khi có lỗi.</span></figcaption></figure>
+        </div>
+        <div class="flow">
+          <div class="step ipos"><div><b>Đối chiếu bill với khách</b><br><span>Phòng, món, số lượng, giảm giá, phụ phí, VAT, tổng tiền.</span></div></div>
+          <div class="step ipos"><div><b>Chọn phương thức thanh toán</b><br><span>Tiền mặt/thẻ/chuyển khoản hoặc phương thức được cấu hình.</span></div></div>
+          <div class="step ipos"><div><b>Kiểm tra Đã thanh toán/Còn lại</b><br><span>Chỉ xác nhận khi số tiền đúng.</span></div></div>
+          <div class="step ipos"><div><b>Xác nhận và chờ xử lý</b><br><span>Khi màn hình đang xử lý, không tắt app, không bấm lại nhiều lần.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kpos">
+    <div class="service-title"><h2>5. KPOS theo chức năng: karaoke, giờ phòng và bill liên kết</h2><div class="badge-row"><span class="tag kpos">KPOS</span><span class="pill">Màu đỏ</span><span class="pill">Tiền giờ</span><span class="pill">Karaoke</span></div></div>
+    <div class="callout warn"><b>Dùng KPOS khi:</b> khách sử dụng phòng karaoke, cần chốt giờ, hủy chốt giờ, chuyển phòng, ghép phòng, xem bill tiền giờ hoặc thanh toán karaoke.</div>
+
+    <div class="function" id="kpos-room">
+      <div class="function-head"><div><span class="tag kpos">Chức năng 1</span><h3>Mở phòng và menu thao tác nhanh</h3><p class="muted">Mục tiêu: tạo bill karaoke đúng phòng, đúng số khách, sau đó dùng menu phòng để thao tác.</p></div></div>
+      <div class="function-body grid cols2">
+        <div class="flow">
+          <div class="step kpos"><div><b>Chọn phòng Sẵn sàng</b><br><span>Kiểm tra đúng khu/tầng trước khi mở.</span></div></div>
+          <div class="step kpos"><div><b>Nhập khách nam/nữ</b><br><span>Tổng khách được tính tự động, cần nhập đúng để báo cáo chính xác.</span></div></div>
+          <div class="step kpos"><div><b>Mở menu phòng</b><br><span>Dùng để xem bill, cập nhật khách, chuyển/ghép phòng, chốt giờ.</span></div></div>
+          <div class="step kpos"><div><b>Kiểm tra bill sau thao tác</b><br><span>Đặc biệt sau chuyển/ghép phòng vì có bill liên kết với IPOS.</span></div></div>
+        </div>
+        <div class="grid cols2">
+<figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111654.png" alt="KPOS - Tùy chọn phòng"><figcaption><b>KPOS - Tùy chọn phòng</b><br><span>Mở menu này khi cần xem bill, cập nhật khách, chuyển/ghép phòng hoặc chốt giờ.</span></figcaption></figure><figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111714.png" alt="KPOS - Chi tiết hóa đơn"><figcaption><b>KPOS - Chi tiết hóa đơn</b><br><span>Kiểm tra thời gian/phòng và các khoản trên bill.</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="function" id="kpos-closing-time">
+      <div class="function-head"><div><span class="tag kpos">Chức năng 2</span><h3>Chốt giờ và hủy chốt giờ</h3><p class="muted">Mục tiêu: xác định thời gian kết thúc để tính tiền giờ karaoke chính xác.</p></div></div>
+      <div class="function-body grid cols2">
+        <div class="grid cols2">
+<figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111708.png" alt="KPOS - Chọn giờ chốt"><figcaption><b>KPOS - Chọn giờ chốt</b><br><span>Chọn mốc phút và bấm Xác nhận.</span></figcaption></figure><figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111810.png" alt="KPOS - Popup chọn giờ chốt"><figcaption><b>KPOS - Popup chọn giờ chốt</b><br><span>Các mốc phút 20/25/30/35/40/45/50/55.</span></figcaption></figure><figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111824.png" alt="KPOS - Hủy chốt giờ"><figcaption><b>KPOS - Hủy chốt giờ</b><br><span>Sau khi đã chốt, tùy chọn đổi thành Hủy chốt giờ.</span></figcaption></figure>
+        </div>
+        <div class="flow">
+          <div class="step kpos"><div><b>Khách báo chuẩn bị kết thúc</b><br><span>Mở menu phòng và chọn Chốt giờ.</span></div></div>
+          <div class="step kpos"><div><b>Chọn mốc phút</b><br><span>Chọn đúng mốc giờ/phút theo thực tế hoặc quy định tính giờ.</span></div></div>
+          <div class="step kpos"><div><b>Xác nhận</b><br><span>Sau khi chốt, bill tính theo giờ kết thúc đã chọn.</span></div></div>
+          <div class="step kpos"><div><b>Hủy chốt nếu khách tiếp tục hát</b><br><span>Chỉ hủy khi có lý do rõ ràng và kiểm tra lại bill sau khi hủy.</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="function" id="kpos-change-merge">
+      <div class="function-head"><div><span class="tag kpos">Chức năng 3</span><h3>Chuyển phòng và ghép phòng</h3><p class="muted">Mục tiêu: xử lý đổi phòng/gộp phòng mà không sai bill tiền giờ hoặc bill liên kết IPOS.</p></div></div>
+      <div class="function-body grid cols2">
+        <div>
+          <div class="grid cols2">
+            <div class="card kpos"><h3>Chuyển phòng</h3><p>Dùng khi khách đổi phòng hoặc phòng có sự cố. Chỉ chọn phòng đích đang <b>Sẵn sàng</b>. Sau khi chuyển, kiểm tra phòng mới và bill.</p></div>
+            <div class="card kpos"><h3>Ghép phòng</h3><p>Dùng khi cần gộp bill giữa các phòng đang <b>Có khách</b>. Cần xác nhận kỹ với thu ngân/quản lý trước khi ghép.</p></div>
+          </div>
+          <div class="callout info"><b>Vì có bill liên kết:</b> KPOS sẽ đồng bộ thao tác chuyển/ghép sang IPOS. Nếu lỗi giữa chừng, không tự thao tác lặp nhiều lần; báo quản lý/kỹ thuật kiểm tra.</div>
+        </div>
+        <div class="grid cols2">
+<figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111749.png" alt="KPOS - Chuyển phòng"><figcaption><b>KPOS - Chuyển phòng</b><br><span>Tìm và chọn phòng đích đang sẵn sàng.</span></figcaption></figure><figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111800.png" alt="KPOS - Ghép phòng"><figcaption><b>KPOS - Ghép phòng</b><br><span>Chọn phòng đang có khách để ghép bill theo quy trình.</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="function" id="kpos-payment">
+      <div class="function-head"><div><span class="tag kpos">Chức năng 4</span><h3>Thanh toán KPOS</h3><p class="muted">Mục tiêu: thu đúng tiền giờ, phụ phí, giảm giá và phần liên kết nếu có.</p></div></div>
+      <div class="function-body grid cols2">
+        <div class="flow">
+          <div class="step kpos"><div><b>Đối chiếu giờ vào/giờ ra/giờ chốt</b><br><span>Đây là điểm khác biệt quan trọng nhất của KPOS.</span></div></div>
+          <div class="step kpos"><div><b>Kiểm tra bill liên kết/F&B nếu có</b><br><span>Nếu phòng karaoke có order món, kiểm tra tổng liên quan trước khi thu.</span></div></div>
+          <div class="step kpos"><div><b>Áp dụng khách hàng/coupon/giảm giá</b><br><span>Nhập số điện thoại hoặc mã theo quy định, kiểm tra lý do giảm.</span></div></div>
+          <div class="step kpos"><div><b>Xác nhận thanh toán</b><br><span>Chỉ xác nhận khi khách đã thanh toán đủ và đúng phương thức.</span></div></div>
+        </div>
+        <div class="grid cols2">
+<figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111854.png" alt="KPOS - Chi tiết hóa đơn thanh toán"><figcaption><b>KPOS - Chi tiết hóa đơn thanh toán</b><br><span>Có tổng tiền tạm tính và tổng tiền thanh toán.</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="manage">
+    <h2>6. Quản lý hóa đơn, in lại, VAT, thanh toán lại và báo cáo ca</h2>
+    <div class="function">
+      <div class="function-head"><div><span class="tag central">Quản lý</span><h3>Màn hình hóa đơn và thao tác sau bán</h3><p class="muted">Dành cho thu ngân/quản lý hoặc nhân viên được phân quyền.</p></div></div>
+      <div class="function-body grid cols2">
+        <div class="grid cols2">
+<figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110451.png" alt="IPOS - Quản lý hóa đơn"><figcaption><b>IPOS - Quản lý hóa đơn</b><br><span>Chọn hóa đơn để xem chi tiết, in lại, thanh toán lại hoặc thêm/thông tin khách hàng.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110505.png" alt="IPOS - Thao tác quản lý hóa đơn"><figcaption><b>IPOS - Thao tác quản lý hóa đơn</b><br><span>Có Thanh toán lại, In phiếu lại, In bill tổng, Truy cập phòng, Nhập VAT, Thông tin KH, Thêm KH.</span></figcaption></figure><figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111843.png" alt="KPOS - Quản lý hóa đơn"><figcaption><b>KPOS - Quản lý hóa đơn</b><br><span>Danh sách hóa đơn kèm chi tiết dịch vụ bên dưới và nút thao tác bên phải.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_110512.png" alt="IPOS - Chi tiết hóa đơn"><figcaption><b>IPOS - Chi tiết hóa đơn</b><br><span>Xem đầy đủ món, giảm giá, phụ phí và tổng thanh toán.</span></figcaption></figure>
+        </div>
+        <div>
+          <table><thead><tr><th>Chức năng</th><th>Khi nào dùng?</th><th>Kiểm tra trước khi bấm</th></tr></thead><tbody>
+            <tr><td><b>Truy cập phòng</b></td><td>Khi cần thao tác bill/phòng không do mình giữ.</td><td>Đúng phòng, đúng hóa đơn, đủ quyền.</td></tr>
+            <tr><td><b>Thanh toán lại</b></td><td>Khi giao dịch cũ cần xử lý lại theo quyền quản lý.</td><td>Đúng số hóa đơn, đúng số tiền, đúng phương thức.</td></tr>
+            <tr><td><b>In phiếu lại / In bill tổng</b></td><td>Khi khách/bếp/quầy cần bản in bổ sung.</td><td>Đúng hóa đơn, máy in hoạt động.</td></tr>
+            <tr><td><b>Nhập VAT</b></td><td>Khi khách cần xuất hóa đơn VAT.</td><td>MST, tên công ty, địa chỉ, số điện thoại/email.</td></tr>
+            <tr><td><b>Thông tin KH / Thêm KH</b></td><td>Gắn khách vào hóa đơn để tích điểm/tra cứu.</td><td>Số điện thoại, tên khách, coupon nếu có.</td></tr>
+          </tbody></table>
+          <div class="callout warn"><b>Nút bị mờ</b> nghĩa là chưa chọn hóa đơn phù hợp, hóa đơn không đúng trạng thái hoặc tài khoản không đủ quyền.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="function">
+      <div class="function-head"><div><span class="tag central">Cuối ca</span><h3>Báo cáo ca và kết thúc ca</h3><p class="muted">Đối soát trước khi đóng ca để tránh lệch tiền và sai báo cáo.</p></div></div>
+      <div class="function-body grid cols2">
+        <div class="flow">
+          <div class="step central"><div><b>Mở báo cáo ca</b><br><span>Kiểm tra tổng doanh thu, chiết khấu, VAT, phụ phí.</span></div></div>
+          <div class="step central"><div><b>Đối chiếu tiền thu</b><br><span>So sánh tiền mặt, chuyển khoản, thẻ và các phương thức khác.</span></div></div>
+          <div class="step central"><div><b>Kiểm tra hóa đơn bất thường</b><br><span>Thanh toán lại, trả món, giảm giá lớn, bill chưa đóng.</span></div></div>
+          <div class="step central"><div><b>Kết thúc ca</b><br><span>Chỉ kết thúc khi thu ngân/quản lý đã xác nhận số liệu.</span></div></div>
+        </div>
+        <div class="grid cols2">
+<figure class="shot "><img src="assets/screens/kpos/Screenshot_20260603_111902.png" alt="KPOS - Báo cáo ca"><figcaption><b>KPOS - Báo cáo ca</b><br><span>Tổng doanh thu, chiết khấu, VAT, tiền thu và doanh số theo loại.</span></figcaption></figure><figure class="shot "><img src="assets/screens/ipos/Screenshot_20260603_111953.png" alt="IPOS - Báo cáo ca"><figcaption><b>IPOS - Báo cáo ca</b><br><span>Dùng đối soát doanh số F&B/phụ phí/thu ngân phải nộp.</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="errors">
+    <h2>7. Lỗi thường gặp và cách xử lý nhanh</h2>
+    <div class="grid cols2">
+      <div class="card"><h3>Không đăng nhập được</h3><ul><li>Kiểm tra nhập đúng mã nhân viên/PIN.</li><li>Nếu tài khoản mới hoặc bị khóa, báo quản lý.</li><li>Không dùng mã của người khác để thao tác bill.</li></ul></div>
+      <div class="card"><h3>Không mở phòng được</h3><ul><li>Kiểm tra phòng có đang <b>Sẵn sàng</b> không.</li><li>Kiểm tra đã có ca đang mở chưa.</li><li>Thử làm mới danh sách phòng nếu trạng thái không đúng.</li></ul></div>
+      <div class="card"><h3>Không gửi order/in bill được</h3><ul><li>Kiểm tra giỏ order có món hợp lệ.</li><li>Kiểm tra server in/máy in trong Cài đặt.</li><li>Không bấm gửi/in lặp liên tục khi hệ thống đang xử lý.</li></ul></div>
+      <div class="card"><h3>Không sửa được bill</h3><ul><li>Có thể bill do nhân viên khác giữ hoặc bạn không đủ quyền.</li><li>Kiểm tra trạng thái hóa đơn đã thanh toán/chưa thanh toán.</li><li>Nhờ thu ngân/quản lý truy cập hoặc chuyển quyền.</li></ul></div>
+      <div class="card"><h3>Không thấy coupon/khuyến mãi</h3><ul><li>Kiểm tra số điện thoại/mã coupon.</li><li>Coupon có thể hết hạn, không đúng điều kiện hoặc không áp dụng cho bill.</li><li>Không tự giảm thủ công nếu không có lý do hợp lệ.</li></ul></div>
+      <div class="card"><h3>Thanh toán đang xử lý</h3><ul><li>Không tắt app.</li><li>Không bấm lại nhiều lần.</li><li>Nếu treo lâu, báo quản lý/kỹ thuật kiểm tra trạng thái hóa đơn.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <h2>8. Checklist cho người mới</h2>
+    <div class="grid cols4 checklist">
+      <div class="card"><h3>Trước khi bán</h3><ul><li>Đăng nhập đúng mã.</li><li>Kiểm tra ca đang mở.</li><li>Kiểm tra server/máy in nếu app yêu cầu.</li><li>Chọn đúng hệ thống IPOS/KPOS.</li></ul></div>
+      <div class="card"><h3>Khi mở phòng</h3><ul><li>Đúng khu/tầng/phòng.</li><li>Phòng đang Sẵn sàng.</li><li>Nhập đúng khách nam/nữ.</li><li>Kiểm tra phòng chuyển Có khách.</li></ul></div>
+      <div class="card"><h3>Trong lúc phục vụ</h3><ul><li>IPOS: kiểm tra giỏ trước khi gửi order.</li><li>Trả món phải đúng số lượng/lý do.</li><li>KPOS: cẩn thận khi chốt giờ.</li><li>Chuyển/ghép phòng phải kiểm tra bill sau thao tác.</li></ul></div>
+      <div class="card"><h3>Khi thanh toán</h3><ul><li>Đối chiếu bill với khách.</li><li>Kiểm tra coupon/giảm giá/phụ phí/VAT.</li><li>Chọn đúng phương thức thanh toán.</li><li>Không bấm lặp khi đang xử lý.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="quick-ref">
+    <h2>9. Phụ lục: tra nhanh chức năng theo hệ thống</h2>
+    <table><thead><tr><th>Nhóm chức năng</th><th>IPOS</th><th>KPOS</th><th>Lưu ý vận hành</th></tr></thead><tbody>
+      <tr><td>Cấu hình ban đầu</td><td>Server in, thêm máy in, hoàn tất, cài đặt.</td><td>Server in, thêm máy in, hoàn tất.</td><td>Không tự nhập server nếu không được cấp.</td></tr>
+      <tr><td>Phòng/khách</td><td>Danh sách phòng, nhập khách, mở phòng, cập nhật khách, quyền truy cập.</td><td>Danh sách phòng, nhập khách, menu phòng, cập nhật khách.</td><td>Phải có ca mở trước khi tạo bill.</td></tr>
+      <tr><td>Order món</td><td>Thực đơn, danh mục, combo, gửi order, mua ngoài, trả món.</td><td>Không phải trọng tâm.</td><td>Order sai thì xử lý trả món theo lý do.</td></tr>
+      <tr><td>Karaoke</td><td>Bill liên kết/F&B nếu có.</td><td>Tiền giờ, chốt giờ, hủy chốt giờ, chuyển phòng, ghép phòng.</td><td>Chuyển/ghép có thể đồng bộ sang IPOS.</td></tr>
+      <tr><td>Thanh toán</td><td>Tích điểm, coupon, giảm giá, phụ phí, VAT, phương thức thanh toán.</td><td>Tiền giờ, coupon/giảm giá/phụ phí/VAT, phương thức thanh toán.</td><td>Kiểm tra tổng tiền và số còn lại trước khi xác nhận.</td></tr>
+      <tr><td>Quản lý hóa đơn</td><td>In lại, thanh toán lại, nhập VAT, thông tin khách, truy cập phòng.</td><td>In lại, thanh toán lại, nhập VAT, thông tin khách, truy cập phòng.</td><td>Nút bị mờ do trạng thái/quyền/chưa chọn hóa đơn.</td></tr>
+      <tr><td>Báo cáo ca</td><td>Doanh thu F&B, phụ phí, giảm giá, tiền thu.</td><td>Doanh thu karaoke, VAT, chiết khấu, tiền thu.</td><td>Đối soát trước khi kết thúc ca.</td></tr>
+    </tbody></table>
+  </section>
+
+  <p class="print-note">Tài liệu này đã được đóng gói dạng static site. Khi tách ra khỏi project, hãy copy nguyên thư mục <span class="mono">docs/user-guide</span>; các ảnh nằm trong <span class="mono">assets/screens</span> nên không còn phụ thuộc thư mục <span class="mono">apps</span>.</p>
+  <div class="footer">Tài liệu vận hành iCool POS · IPOS / KPOS · <span class="mono">docs/user-guide/index.html</span></div>
+
+    </div>
+  </main>
+</div>
+<a class="back-top" href="#top">↑ Đầu trang</a>
+<div class="modal" data-modal role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
+  <div class="modal-inner">
+    <img alt="Ảnh phóng to">
+    <div class="modal-caption"><span data-caption></span><button type="button">Đóng</button></div>
+  </div>
+</div>
+<script>
+    const modal = document.querySelector('[data-modal]');
+    const modalImg = modal.querySelector('img');
+    const modalCaption = modal.querySelector('[data-caption]');
+    const closeModal = () => { modal.classList.remove('open'); modalImg.removeAttribute('src'); modalCaption.textContent = ''; };
+    document.querySelectorAll('.shot img').forEach(img => {
+      img.addEventListener('click', () => {
+        modalImg.src = img.currentSrc || img.src;
+        modalCaption.textContent = img.alt || 'Ảnh minh họa';
+        modal.classList.add('open');
+      });
+    });
+    modal.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
+    modal.querySelector('button').addEventListener('click', closeModal);
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
